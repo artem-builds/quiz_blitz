@@ -5,40 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz Blitz</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/themes.css">
 </head>
 <body>
+  <div id="bg-emojis" class="bg-emojis" aria-hidden="true"></div>
+
   <div class="app-container">
 
-    <!-- HOME SCREEN -->
-    <section id="screen-home" class="screen active">
-      <header class="app-header">
-        <div class="weather-widget" id="weather-widget">
-          <span class="weather-icon">☀️</span>
-          <span class="weather-temp">--°</span>
+    <header class="app-header">
+      <button class="btn-icon" id="btn-back" aria-label="Back" hidden>←</button>
+      <div class="weather-widget" id="weather-widget">
+        <span class="weather-icon">☀️</span>
+        <span class="weather-temp">--°</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        🌙
+      </button>
+    </header>
+
+    <main class="app-main">
+
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen active">
+        <div class="home-main">
+          <h1 class="app-title">Quiz Blitz</h1>
+          <p class="app-subtitle">Timed quizzes — pick a category, beat the clock</p>
+          <button class="btn btn-primary btn-large" id="btn-play">Play</button>
         </div>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-          🌙
-        </button>
-      </header>
+      </section>
 
-      <main class="home-main">
-        <h1 class="app-title">Quiz Blitz</h1>
-        <p class="app-subtitle">Timed quizzes — pick a category, beat the clock</p>
+      <!-- SETUP SCREEN -->
+      <section id="screen-setup" class="screen">
+        <div class="setup-main">
+          <h2 class="screen-title">Game Setup</h2>
 
-        <button class="btn btn-primary btn-large" id="btn-play">
-          Play
-        </button>
-      </main>
+          <div class="setup-section">
+            <h3 class="section-label">Category</h3>
+            <div class="card-grid" id="category-grid"></div>
+          </div>
 
-      <footer class="app-footer">
-        <p>Built for WAES Full Stack Bootcamp</p>
-      </footer>
-    </section>
+          <div class="setup-section">
+            <h3 class="section-label">Difficulty</h3>
+            <div class="card-stack" id="difficulty-stack"></div>
+          </div>
 
-    <!-- SETUP SCREEN (step 7) -->
-    <!-- GAME SCREEN (step 8) -->
-    <!-- RESULTS SCREEN (step 11) -->
+          <button class="btn btn-primary btn-large" id="btn-start" disabled>
+            Start Game
+          </button>
+        </div>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section id="screen-game" class="screen">
+        <div class="game-main">
+          <div class="game-meta" id="game-meta"></div>
+
+          <div class="timer-row">
+            <span class="timer-counter">⏱ <span id="timer-seconds">--</span>s</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" data-state="ok"></div>
+            </div>
+          </div>
+          <div class="progress-label">
+            Question <span id="question-current">1</span> / <span id="question-total">10</span>
+          </div>
+
+          <div class="question-card">
+            <p class="question-text" id="question-text"></p>
+          </div>
+
+          <div class="answers-grid" id="answers-grid"></div>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section id="screen-results" class="screen">
+        <div class="results-main">
+
+          <div class="results-summary">
+            <div class="score-big" id="score-big">--/--</div>
+            <div class="score-percent" id="score-percent">--%</div>
+            <div class="score-message" id="score-message"></div>
+            <div class="record-badge" id="record-badge" hidden>🏆 New record!</div>
+            <div class="record-previous" id="record-previous" hidden></div>
+          </div>
+
+          <div class="results-actions">
+            <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+            <button class="btn btn-secondary" id="btn-home">Home</button>
+          </div>
+
+          <div class="review-section">
+            <h3 class="section-label">Review</h3>
+            <div class="review-list" id="review-list"></div>
+          </div>
+
+        </div>
+      </section>
+
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for WAES Full Stack Bootcamp by <strong><a href="https://github.com/artem-builds" target="_blank" rel="noopener noreferrer">Artem Tkachenko</a></strong></p>
+    </footer>
 
   </div>
 

@@ -13,8 +13,28 @@ body {
   transition: background 0.3s, color 0.3s;
 }
 
+/* === BACKGROUND EMOJI DECORATION === */
+.bg-emojis {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-emoji {
+  position: absolute;
+  font-size: 52px;
+  line-height: 1;
+  user-select: none;
+  opacity: calc(var(--bg-emoji-opacity, 0.1) * var(--multiplier, 1));
+  transition: opacity 0.3s;
+}
+
 /* === ADAPTIVE CONTAINER === */
 .app-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
@@ -36,6 +56,13 @@ body {
   }
 }
 
+/* === MAIN AREA === */
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 /* === SCREEN SYSTEM === */
 .screen {
   display: none;
@@ -47,12 +74,32 @@ body {
   display: flex;
 }
 
-/* === HOME SCREEN === */
+/* === HEADER === */
 .app-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 0;
+  gap: 12px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: background 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--bg-card);
+}
+
+.btn-icon[hidden] {
+  display: none;
 }
 
 .weather-widget {
@@ -100,8 +147,23 @@ body {
 .app-footer {
   padding: 20px 0;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-secondary);
+}
+
+.app-footer a {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.app-footer a:hover,
+.app-footer a:focus-visible {
+  color: var(--accent);
 }
 
 /* === BUTTONS === */
@@ -133,4 +195,566 @@ body {
   font-size: 20px;
   padding: 16px 48px;
   border-radius: 16px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:disabled:active {
+  transform: none;
+}
+
+/* === SETUP SCREEN === */
+.setup-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+  background: var(--bg-game-field);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  margin: 8px 0 16px;
+  align-items: center;
+  isolation: isolate;
+}
+
+.setup-main .card {
+  background: var(--bg-page);
+}
+
+.setup-main .card:hover {
+  border-color: var(--accent);
+}
+
+.setup-main .card.selected {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-page));
+  border-color: var(--accent);
+}
+
+.screen-title {
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.setup-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-card));
+}
+
+.card-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.card-category .emoji {
+  font-size: 36px;
+}
+
+.card-category .name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.card-difficulty {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-difficulty .left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-difficulty .name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.card-difficulty .meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.card-difficulty .record {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.card-difficulty .record strong {
+  display: block;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+/* === GAME SCREEN === */
+.game-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background: var(--bg-game-field);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  margin: 8px 0 16px;
+  isolation: isolate;
+}
+
+.game-main .question-card {
+  background: transparent;
+  border: none;
+  padding: 12px 0;
+  min-height: 100px;
+}
+
+.game-main .answer-btn {
+  background: var(--bg-page);
+  border-color: var(--border);
+}
+
+.game-main .answer-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.game-main .answer-btn:disabled:not(.selected) {
+  background: var(--bg-page);
+  opacity: 0.55;
+}
+
+.game-meta {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 60px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.4s ease, background-color 0.3s;
+}
+
+.progress-fill[data-state="ok"]   { background: var(--success); }
+.progress-fill[data-state="warn"] { background: var(--warning); }
+.progress-fill[data-state="crit"] { background: var(--danger); }
+
+.progress-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+}
+
+.question-text {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 64px;
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+
+.answer-btn:not(:disabled):hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+.answer-letter {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--border);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.answer-text {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Neutral "you picked this" highlight — used during gameplay so the player
+   doesn't see correctness until results. */
+.answer-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.answer-btn.selected .answer-letter {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* Correct/incorrect styles — reserved for the results screen review. */
+.answer-btn.correct {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.answer-btn.correct .answer-letter {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.answer-btn.incorrect {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}
+
+.answer-btn.incorrect .answer-letter {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.answer-btn:disabled:not(.selected):not(.correct):not(.incorrect) {
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .answers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .question-text {
+    font-size: 18px;
+  }
+
+  .question-card {
+    padding: 24px 16px;
+    min-height: 100px;
+  }
+}
+
+/* === BUTTON SECONDARY === */
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+/* === RESULTS SCREEN === */
+.results-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 12px 0 20px;
+}
+
+.results-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.score-big {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.score-percent {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.score-message {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.record-badge {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--warning) 18%, var(--bg-card));
+  border: 1px solid var(--warning);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--warning);
+}
+
+.record-previous {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.results-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.results-actions .btn {
+  min-width: 140px;
+}
+
+.review-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--success);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-item.wrong {
+  border-left-color: var(--danger);
+}
+
+.review-item .q-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.review-item .status-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  background: var(--success);
+  margin-top: 2px;
+}
+
+.review-item.wrong .status-icon {
+  background: var(--danger);
+}
+
+.review-item .q-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.review-item .a-row {
+  font-size: 14px;
+  padding-left: 32px;
+}
+
+.review-item .a-row .label {
+  color: var(--text-secondary);
+  margin-right: 6px;
+}
+
+.review-item .a-correct {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.review-item .a-wrong {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.review-item .explanation {
+  color: var(--text-secondary);
+  font-style: italic;
+  padding-left: 32px;
+}
+
+@media (max-width: 600px) {
+  .score-big {
+    font-size: 56px;
+  }
+
+  .results-actions {
+    flex-direction: column;
+  }
+
+  .results-actions .btn {
+    width: 100%;
+  }
+}
+
+
+/* === LIGHT THEME (default) === */
+:root {
+  --bg-page: #e6e8ef;
+  --bg-card: #ffffff;
+  --bg-game-field: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --bg-emoji-opacity: 0.35;
+}
+
+/* === DARK THEME === */
+body.dark {
+  --bg-page: #13131a;
+  --bg-card: #2a2a35;
+  --bg-game-field: #383850;
+  --text-primary: #ffffff;
+  --text-secondary: #d8dae2;
+  --border: #3a3a48;
+  --accent: #a5b4fc;
+  --accent-hover: #818cf8;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --bg-emoji-opacity: 0.22;
 }
