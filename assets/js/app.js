@@ -30,9 +30,9 @@ const ANSWER_PAUSE_MS = 100;
 // Quiz-themed emojis scattered behind the content. Positions are
 // deterministic (seeded) so they don't reshuffle on every page load.
 const BACKGROUND_EMOJIS = ['🧠', '📚', '❓', '🎯', '📝', '💡', '🏆', '⏱️', '🎓', '⭐', '🤔', '✏️'];
-const BACKGROUND_GRID_COLS = 7;
-const BACKGROUND_GRID_ROWS = 7;
-const BACKGROUND_SEED = 56;
+const BACKGROUND_GRID_COLS = 8;
+const BACKGROUND_GRID_ROWS = 8;
+const BACKGROUND_SEED = 60;
 
 // === SHUFFLE HELPERS ===
 
