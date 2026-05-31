@@ -26,10 +26,11 @@ The header on every screen contains a theme toggle that switches between light a
 
 ## Screenshots
 
-assets/images/home_screen.png
-assets/images/setup_screen.png
-assets/images/game_screen.png
+![Home screen](assets/images/home_screen.png)
 
+![Setup screen](assets/images/setup_screen.png)
+
+![Game screen](assets/images/game_screen.png)
 
 ---
 
