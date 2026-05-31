@@ -26,7 +26,10 @@ The header on every screen contains a theme toggle that switches between light a
 
 ## Screenshots
 
-_Add screenshots of the home, setup, game, and results screens here once the application has been deployed._
+assets/images/home_screen.png
+assets/images/setup_screen.png
+assets/images/game_screen.png
+
 
 ---
 
