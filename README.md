@@ -4,7 +4,7 @@ Quiz Blitz is a single-page quiz web application. The user selects a category an
 
 The project is built with vanilla HTML, CSS, and JavaScript. There are no frameworks, no build step, and no backend.
 
-🌐 **Live demo:** _[link will go here after GitHub Pages is enabled]_
+🌐 **Live demo:** https://artem-builds.github.io/quiz_blitz/
 
 ---
 
