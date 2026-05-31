@@ -1,7 +1,7 @@
 // Quiz Blitz — questions database
 // Filled in step 5.
 
-const QUIZ_DATA = {
+const quizData = {
 javascript: {
 id: 'javascript',
 name: 'JavaScript',

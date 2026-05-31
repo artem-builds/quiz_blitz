@@ -1,11 +1,11 @@
 // Quiz Blitz — weather widget.
 // Gets the current weather from OpenWeatherMap and shows it in the header.
 
-const WEATHER_API_KEY = 'a9576d1057914b16e0bbff3959b8ffa9';
-const FALLBACK_CITY = 'London';
+const weatherApiKey = 'a9576d1057914b16e0bbff3959b8ffa9';
+const fallbackCity = 'London';
 
 // Emoji for each weather condition (day / night).
-const WEATHER_ICONS = {
+const weatherIcons = {
   Clear:        { d: '☀️', n: '🌙' },
   Clouds:       { d: '☁️', n: '☁️' },
   Rain:         { d: '🌧️', n: '🌧️' },
@@ -25,7 +25,7 @@ function fetchWeather(queryParams) {
   const url =
     'https://api.openweathermap.org/data/2.5/weather?' +
     queryParams +
-    '&appid=' + WEATHER_API_KEY +
+    '&appid=' + weatherApiKey +
     '&units=metric';
 
   return fetch(url).then(function (response) {
@@ -44,8 +44,8 @@ function pickIcon(main, iconCode) {
     period = 'n';
   }
 
-  if (WEATHER_ICONS[main] && WEATHER_ICONS[main][period]) {
-    return WEATHER_ICONS[main][period];
+  if (weatherIcons[main] && weatherIcons[main][period]) {
+    return weatherIcons[main][period];
   }
   return '🌤️';
 }
@@ -87,7 +87,7 @@ function loadWeather() {
     })
     .catch(function (err) {
       console.info('Geolocation unavailable, using fallback city:', err.message);
-      return 'q=' + encodeURIComponent(FALLBACK_CITY);
+      return 'q=' + encodeURIComponent(fallbackCity);
     });
 
   // Step 2: get the weather and update the widget.

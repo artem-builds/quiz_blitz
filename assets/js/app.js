@@ -2,32 +2,32 @@
 // Handles theme, screens, setup, the game and the results.
 
 // === KEYS FOR LOCALSTORAGE ===
-const THEME_KEY = 'quiz_blitz_theme';
-const BEST_SCORE_PREFIX = 'quiz_blitz_best_';
-const LAST_CHOICE_KEY = 'quiz_blitz_last_choice';
+const themeKey = 'quiz_blitz_theme';
+const bestScorePrefix = 'quiz_blitz_best_';
+const lastChoiceKey = 'quiz_blitz_last_choice';
 
-// === DIFFICULTIES (questions count + seconds per question) ===
-const DIFFICULTIES = {
+// === difficulties (questions count + seconds per question) ===
+const difficulties = {
   easy:   { id: 'easy',   name: 'Easy',   questions: 10, timePerQuestion: 20 },
   medium: { id: 'medium', name: 'Medium', questions: 15, timePerQuestion: 15 },
   hard:   { id: 'hard',   name: 'Hard',   questions: 20, timePerQuestion: 10 }
 };
 
 // Where the Back button should go from each screen.
-const BACK_TARGETS = {
+const backTargets = {
   'screen-setup': 'screen-home',
   'screen-game': 'screen-setup',
   'screen-results': 'screen-home'
 };
 
 // How long to wait after the player answers before moving to the next question (ms).
-const ANSWER_PAUSE_MS = 1500;
+const answerPauseMs = 100;
 
 // Background emojis behind the content.
-const BACKGROUND_EMOJIS = ['🧠', '📚', '❓', '🎯', '📝', '💡', '🏆', '⏱️', '🎓', '⭐', '🤔', '✏️'];
-const BACKGROUND_GRID_COLS = 8;
-const BACKGROUND_GRID_ROWS = 8;
-const BACKGROUND_SEED = 60;
+const backgroundEmojis = ['🧠', '📚', '❓', '🎯', '📝', '💡', '🏆', '⏱️', '🎓', '⭐', '🤔', '✏️'];
+const backgroundGridCols = 8;
+const backgroundGridRows = 8;
+const backgroundSeed = 60;
 
 // === GLOBAL STATE ===
 let currentScreen = 'screen-home';
@@ -79,7 +79,7 @@ function prepareQuestion(question) {
 
 // Build a quiz: pick `count` random questions from a category and shuffle answers.
 function prepareQuiz(categoryId, count) {
-  const category = QUIZ_DATA[categoryId];
+  const category = quizData[categoryId];
   if (!category) {
     console.warn('Unknown category: ' + categoryId);
     return [];
@@ -109,7 +109,7 @@ function prepareQuiz(categoryId, count) {
 // =============================================
 
 function bestScoreKey(categoryId, difficultyId) {
-  return BEST_SCORE_PREFIX + categoryId + '_' + difficultyId;
+  return bestScorePrefix + categoryId + '_' + difficultyId;
 }
 
 function getBestScore(categoryId, difficultyId) {
@@ -146,7 +146,7 @@ function showScreen(screenId) {
 function updateBackButton() {
   const btn = document.getElementById('btn-back');
   if (!btn) return;
-  if (BACK_TARGETS[currentScreen]) {
+  if (backTargets[currentScreen]) {
     btn.hidden = false;
   } else {
     btn.hidden = true;
@@ -154,7 +154,7 @@ function updateBackButton() {
 }
 
 function handleBackClick() {
-  const target = BACK_TARGETS[currentScreen];
+  const target = backTargets[currentScreen];
   if (!target) return;
 
   // Ask for confirmation when quitting an active game.
@@ -184,23 +184,23 @@ function generateBackgroundEmojis() {
   if (!container) return;
   container.innerHTML = '';
 
-  const cellW = 100 / BACKGROUND_GRID_COLS;
-  const cellH = 100 / BACKGROUND_GRID_ROWS;
+  const cellW = 100 / backgroundGridCols;
+  const cellH = 100 / backgroundGridRows;
   const jitterRange = 0.7;
   const margin = (1 - jitterRange) / 2;
 
   // Counter is the "seed" for fakeRandom. Each value is unique.
-  let counter = BACKGROUND_SEED;
+  let counter = backgroundSeed;
 
-  for (let row = 0; row < BACKGROUND_GRID_ROWS; row++) {
-    for (let col = 0; col < BACKGROUND_GRID_COLS; col++) {
+  for (let row = 0; row < backgroundGridRows; row++) {
+    for (let col = 0; col < backgroundGridCols; col++) {
       const span = document.createElement('span');
       span.className = 'bg-emoji';
 
       // Random emoji.
       counter++;
-      const emojiIndex = Math.floor(fakeRandom(counter) * BACKGROUND_EMOJIS.length);
-      span.textContent = BACKGROUND_EMOJIS[emojiIndex];
+      const emojiIndex = Math.floor(fakeRandom(counter) * backgroundEmojis.length);
+      span.textContent = backgroundEmojis[emojiIndex];
 
       // Random offset inside the cell.
       counter++;
@@ -246,14 +246,14 @@ function applyTheme(theme) {
 }
 
 function toggleTheme() {
-  const current = Storage.get(THEME_KEY, 'light');
+  const current = Storage.get(themeKey, 'light');
   let next;
   if (current === 'light') {
     next = 'dark';
   } else {
     next = 'light';
   }
-  Storage.set(THEME_KEY, next);
+  Storage.set(themeKey, next);
   applyTheme(next);
 }
 
@@ -266,9 +266,9 @@ function renderCategories() {
   const grid = document.getElementById('category-grid');
   grid.innerHTML = '';
 
-  const keys = Object.keys(QUIZ_DATA);
+  const keys = Object.keys(quizData);
   for (let i = 0; i < keys.length; i++) {
-    const cat = QUIZ_DATA[keys[i]];
+    const cat = quizData[keys[i]];
 
     const card = document.createElement('button');
     card.type = 'button';
@@ -297,9 +297,9 @@ function renderDifficulties() {
   const stack = document.getElementById('difficulty-stack');
   stack.innerHTML = '';
 
-  const keys = Object.keys(DIFFICULTIES);
+  const keys = Object.keys(difficulties);
   for (let i = 0; i < keys.length; i++) {
-    const diff = DIFFICULTIES[keys[i]];
+    const diff = difficulties[keys[i]];
 
     const card = document.createElement('button');
     card.type = 'button';
@@ -350,11 +350,11 @@ function updateStartButton() {
 
 function openSetup() {
   // Restore the previous picks if there are any.
-  const last = Storage.get(LAST_CHOICE_KEY, {});
-  if (last.category && QUIZ_DATA[last.category]) {
+  const last = Storage.get(lastChoiceKey, {});
+  if (last.category && quizData[last.category]) {
     selectedCategory = last.category;
   }
-  if (last.difficulty && DIFFICULTIES[last.difficulty]) {
+  if (last.difficulty && difficulties[last.difficulty]) {
     selectedDifficulty = last.difficulty;
   }
 
@@ -367,7 +367,7 @@ function openSetup() {
 function handleStartClick() {
   if (!selectedCategory || !selectedDifficulty) return;
 
-  Storage.set(LAST_CHOICE_KEY, {
+  Storage.set(lastChoiceKey, {
     category: selectedCategory,
     difficulty: selectedDifficulty
   });
@@ -381,8 +381,8 @@ function handleStartClick() {
 // =============================================
 
 function startGame(categoryId, difficultyId) {
-  const diff = DIFFICULTIES[difficultyId];
-  const cat = QUIZ_DATA[categoryId];
+  const diff = difficulties[difficultyId];
+  const cat = quizData[categoryId];
   if (!diff || !cat) return;
 
   game = {
@@ -529,7 +529,7 @@ function handleAnswer(chosenIndex) {
     } else {
       renderCurrentQuestion();
     }
-  }, ANSWER_PAUSE_MS);
+  }, answerPauseMs);
 }
 
 function finishGame() {
@@ -700,7 +700,7 @@ function handleHomeClick() {
 // =============================================
 
 document.addEventListener('DOMContentLoaded', function () {
-  applyTheme(Storage.get(THEME_KEY, 'light'));
+  applyTheme(Storage.get(themeKey, 'light'));
   generateBackgroundEmojis();
 
   document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
