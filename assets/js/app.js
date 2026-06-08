@@ -21,7 +21,7 @@ const backTargets = {
 };
 
 // How long to wait after the player answers before moving to the next question (ms).
-const answerPauseMs = 100;
+const answerPauseMs = 500;
 
 // Background emojis behind the content.
 const backgroundEmojis = ['🧠', '📚', '❓', '🎯', '📝', '💡', '🏆', '⏱️', '🎓', '⭐', '🤔', '✏️'];
