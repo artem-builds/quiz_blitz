@@ -34,6 +34,20 @@ The header on every screen contains a theme toggle that switches between light a
 
 ---
 
+## Performance
+
+The application has been audited with Google PageSpeed Insights on the production GitHub Pages deployment. Both the mobile and desktop runs produce high scores, with low Total Blocking Time and Time to Interactive figures, which confirms that the JavaScript does not block the main thread during page load or gameplay.
+
+### PageSpeed Insights — Desktop
+
+![PageSpeed desktop](assets/images/performance_desctop.png)
+
+### PageSpeed Insights — Mobile
+
+![PageSpeed mobile](assets/images/performance_mobile.png)
+
+---
+
 ## How the code is organised
 
 The JavaScript code is split across four files, and they are loaded in a specific order from `index.html`. First comes `data.js`, which defines the global object `quizData` containing all four categories with twenty-five questions each. Every question is represented as a small object that holds the question text, an array of four answer options, the index of the correct option within that array, and a brief explanation that is shown later on the review screen. Because this file is pure content with no logic, the only thing that can prevent the application from loading is a syntax error inside the question data.
